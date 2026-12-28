@@ -3,13 +3,13 @@ import Link from "next/link";
 import { TabLinks } from "@/components/nav-links";
 import { CopyLink } from "@/components/ui";
 import { requireSite } from "@/lib/auth";
-import { appUrl } from "@/lib/env";
+import { currentOrigin } from "@/lib/env";
 import { publicBase } from "@/lib/public-site";
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ siteId: string }> }) {
   const site = await requireSite((await params).siteId);
   const root = `/app/websites/${site.id}`;
-  const url = appUrl() + (publicBase(site) || "/");
+  const url = (await currentOrigin()) + (publicBase(site) || "/");
   return (
     <>
       <header className="flex flex-col gap-4">
