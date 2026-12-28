@@ -9,8 +9,8 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
   const { code = "" } = await searchParams;
   return (
     <>
-      <div className="flex flex-col gap-2"><h1 className="text-3xl font-semibold tracking-tight">Choose your login</h1><p className="text-soft">You will use this username and password to open the CMS.</p></div>
-      <ActionForm action={setup} submit="Open my CMS"><input type="hidden" name="code" value={String(code)} /><Credentials fresh /></ActionForm>
+      <div className="flex flex-col gap-2"><h1 className="text-3xl font-semibold tracking-tight">Create your login</h1><p className="text-soft">Make up a username and a new password now. You will use them every time you sign in.</p></div>
+      <ActionForm action={setup} submit="Create my login"><input type="hidden" name="code" value={String(code)} /><Credentials fresh /></ActionForm>
     </>
   );
 }

@@ -11,7 +11,9 @@ function connect() {
   return postgres(url, {
     // The transaction pooler cannot keep prepared statements between queries.
     prepare: false,
-    max: 5,
+    // It can also stall when several queries share a connection, so each one waits its turn.
+    max_pipeline: 1,
+    max: 8,
     idle_timeout: 20,
     ssl: local ? false : "require",
   });
